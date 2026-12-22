@@ -44,12 +44,15 @@ export const PRICING_DATA = {
     title: "Individual Membership",
     description: "Includes Gym, CrossFit, and Sauna.",
     plans: [
-      { duration: "Daily", basic: "KSh 1,700", premium: null },
-      { duration: "Weekly", basic: "KSh 6,000", premium: null },
-      { duration: "Starter Month", basic: "KSh 11,000", premium: "KSh 12,999" },
-      { duration: "Quarterly", basic: "KSh 30,000", premium: "KSh 33,000" },
-      { duration: "6 Months", basic: "KSh 55,000", premium: "KSh 59,000" },
-      { duration: "Annual", basic: "KSh 99,000", premium: "KSh 117,000", highlight: "Best Value: Pay 9 Months, Train 12 (3 Months Free)" },
+      { duration: "Day Pass (per day)", basic: "KSh 2,000", premium: null },
+      { duration: "Freelancer (per session)", basic: "KSh 1,000", premium: null },
+      { duration: "Freelancer (monthly)", basic: "KSh 5,000", premium: null },
+      { duration: "Weekly", basic: "KSh 7,000", premium: null },
+      { duration: "Monthly", basic: "KSh 12,900", premium: null },
+      { duration: "Couple Monthly (two people)", basic: "KSh 28,000", premium: null },
+      { duration: "Quarterly (3 months)", basic: "KSh 31,000", premium: null },
+      { duration: "6 Months", basic: "KSh 60,000", premium: null },
+      { duration: "Annual (12 months)", basic: "KSh 110,000", premium: null, highlight: "Best Value" },
     ]
   },
   spinning: {

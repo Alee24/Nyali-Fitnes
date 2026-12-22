@@ -108,7 +108,7 @@ export default function Pricing() {
                     <div className="flex-grow flex flex-col items-center justify-center w-full">
                       <h3 className="text-3xl md:text-4xl font-heading font-bold uppercase tracking-wide mb-6">{plan.duration}</h3>
 
-                      <p className="text-base font-sans font-bold uppercase tracking-widest mb-2">Starting From</p>
+                      <p className="text-base font-sans font-bold uppercase tracking-widest mb-2">Price</p>
                       <div className="text-5xl md:text-6xl font-sans font-bold tracking-tight mb-6">
                         {plan.basic}
                       </div>
