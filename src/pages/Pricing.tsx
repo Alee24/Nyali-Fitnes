@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Button } from '@/components/Button';
-import { Check, Users, Bike, Dumbbell, Briefcase, Loader2, CheckCircle2 } from 'lucide-react';
+import { Check, Users, Dumbbell, Briefcase, Loader2, CheckCircle2 } from 'lucide-react';
 import { PRICING_DATA } from '@/lib/supabase';
 import { ScrollReveal } from '@/components/Animations';
 import { BookingModal, BookingDetails } from '@/components/BookingModal';
 
 export default function Pricing() {
-  const [activeCategory, setActiveCategory] = useState<'individual' | 'spinning' | 'corporate'>('individual');
+  const [activeCategory, setActiveCategory] = useState<'individual' | 'corporate'>('individual');
   const [selectedPlan, setSelectedPlan] = useState<BookingDetails | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [corpStatus, setCorpStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -15,7 +15,6 @@ export default function Pricing() {
 
   const categories = [
     { id: 'individual', name: 'Individual', icon: Dumbbell },
-    { id: 'spinning', name: 'Spinning', icon: Bike },
     { id: 'corporate', name: 'Corporate', icon: Briefcase },
   ] as const;
 
@@ -133,38 +132,6 @@ export default function Pricing() {
                       </Button>
                       <Button variant="outline" className="w-full rounded-none border-2 border-white bg-transparent text-white hover:bg-white hover:text-brand-black font-bold uppercase tracking-widest py-6 text-lg transition-all">
                         Day Pass
-                      </Button>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            )}
-
-            {activeCategory === 'spinning' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {PRICING_DATA[activeCategory].plans.map((plan, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.1 }}
-                    className="bg-brand-black border-4 border-white p-8 flex flex-col items-center text-center relative group hover:bg-white hover:text-brand-black transition-colors duration-300 min-h-[500px]"
-                  >
-                    <div className="flex-grow flex flex-col items-center justify-center w-full">
-                      <h3 className="text-3xl md:text-4xl font-heading font-bold uppercase tracking-wide mb-6">{plan.duration}</h3>
-
-                      <p className="text-base font-sans font-bold uppercase tracking-widest mb-2">Price</p>
-                      <div className="text-5xl md:text-6xl font-sans font-bold tracking-tight mb-8">
-                        {plan.price}
-                      </div>
-                    </div>
-
-                    <div className="w-full space-y-4 mt-auto">
-                      <Button
-                        onClick={() => handleBooking(plan, 'Spinning Class')}
-                        className="w-full rounded-none border-2 border-current bg-current text-brand-black hover:bg-transparent hover:text-current font-bold uppercase tracking-widest py-6 text-lg transition-all"
-                      >
-                        Select Plan
                       </Button>
                     </div>
                   </motion.div>
