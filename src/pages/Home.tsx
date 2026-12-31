@@ -14,10 +14,10 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-brand-black overflow-hidden">
       {/* Hero Section */}
-      <section className="relative h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[calc(100vh-80px)] flex items-end justify-center overflow-hidden">
         {/* Image Background */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-brand-black z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-brand-black z-10" />
           <img
             src="/images/gym-floor.jpg"
             alt="Training floor at Nyali CrossFit & Gym"
@@ -26,27 +26,9 @@ export default function Home() {
           />
         </div>
 
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-12">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1 }}
-            className="mb-8"
-          >
-            <span className="inline-flex items-center py-1 px-4 border border-brand-accent/50 rounded-full bg-brand-accent/10 text-brand-accent text-sm font-bold tracking-widest uppercase backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-brand-accent mr-2 animate-pulse" />
-              Nyali Crossfit & Gym
-            </span>
-          </motion.div>
-
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-heading font-normal text-white mb-8 leading-[0.85] tracking-tight">
-            <TextReveal text="Building better humans" className="justify-center text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-white" />
-          </h1>
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-16">
 
           <ScrollReveal delay={0.4}>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto mb-10 font-light tracking-wide leading-relaxed">
-              Join the tribe at Nyali Crossfit & Gym. Expert coaching, supportive community, and results-driven training for all fitness levels.
-            </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Button
                 size="lg"
@@ -61,10 +43,6 @@ export default function Home() {
                 </Button>
               </Link>
             </div>
-            <p className="mt-8 text-sm text-gray-400 flex items-center justify-center gap-2 font-medium uppercase tracking-wider">
-              <CheckCircle2 className="h-4 w-4 text-brand-accent" />
-              Beginner Friendly • No Experience Needed
-            </p>
           </ScrollReveal>
         </div>
 
