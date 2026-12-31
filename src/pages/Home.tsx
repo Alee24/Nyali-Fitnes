@@ -27,39 +27,11 @@ export default function Home() {
         >
           <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-28 sm:pb-20">
             <div className="max-w-2xl text-left">
-              <motion.span
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="inline-flex items-center py-1 px-4 mb-5 border border-brand-accent/60 rounded-full bg-black/40 text-brand-accent text-xs sm:text-sm font-bold tracking-widest uppercase backdrop-blur-md"
-              >
-                <span className="w-2 h-2 rounded-full bg-brand-accent mr-2 animate-pulse" />
-                Nyali Crossfit &amp; Gym
-              </motion.span>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.1 }}
-                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-normal text-white leading-[0.9] tracking-tight drop-shadow-lg"
-              >
-                Building better <span className="text-brand-accent">humans</span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.25 }}
-                className="mt-5 text-base sm:text-lg text-gray-200 max-w-xl font-light leading-relaxed drop-shadow"
-              >
-                Expert coaching, a supportive community and results-driven training for every fitness level.
-              </motion.p>
-
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.4 }}
-                className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
               >
                 <Button
                   size="lg"
