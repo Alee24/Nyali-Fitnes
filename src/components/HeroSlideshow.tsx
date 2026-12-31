@@ -57,17 +57,13 @@ export function HeroSlideshow({
           src={slides[index].src}
           alt={slides[index].alt}
           fetchPriority={index === 0 ? 'high' : 'auto'}
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-contain object-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: 'easeInOut' }}
         />
       </AnimatePresence>
-
-      {/* Legibility gradients: keep the photo bright in the middle */}
-      <div className="hidden sm:block absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/85 via-black/15 to-black/30" />
-      <div className="hidden sm:block absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-black/60 via-black/10 to-transparent" />
 
       {/* Hero content */}
       {children && <div className="absolute inset-0 z-20 hidden sm:block">{children}</div>}

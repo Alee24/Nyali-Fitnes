@@ -22,8 +22,11 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-brand-black overflow-hidden">
       {/* Hero Section */}
       <section className="relative bg-brand-black">
-        {/* 16:9 frame matches the photos, so the whole image is always visible */}
-        <HeroSlideshow slides={HERO_SLIDES} className="aspect-[16/9]" />
+        {/* Fit the full 16:9 photo within the viewport height so all four corners stay visible without cropping */}
+        <HeroSlideshow
+          slides={HERO_SLIDES}
+          className="mx-auto w-full aspect-[16/9] max-h-[calc(100svh-80px)] max-w-[calc((100svh-80px)*16/9)]"
+        />
       </section>
 
 
