@@ -15,20 +15,15 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-brand-black overflow-hidden">
       {/* Hero Section */}
       <section className="relative h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden">
-        {/* Video Background */}
+        {/* Image Background */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-brand-black z-10" />
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover scale-110"
-            poster="https://images.unsplash.com/photo-1574680096141-1cddd32e04ca?q=80&w=2070&auto=format&fit=crop"
-          >
-            <source src="https://mclinic.co.ke/wp-content/uploads/2026/02/WhatsApp-Video-2026-02-23-at-12.06.50.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          <img
+            src="/images/gym-floor.jpg"
+            alt="Training floor at Nyali CrossFit & Gym"
+            fetchPriority="high"
+            className="w-full h-full object-cover"
+          />
         </div>
 
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-12">
@@ -132,35 +127,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-
-          {/* Facility Showcase */}
-          <ScrollReveal>
-            <figure className="mt-10 relative overflow-hidden rounded-xl border border-white/10 shadow-2xl group">
-              <img
-                src="/images/gym-floor.jpg"
-                alt="Spacious training floor at Nyali CrossFit & Gym with modern strength machines and bright overhead lighting"
-                loading="lazy"
-                className="w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                <div>
-                  <span className="inline-block bg-brand-accent text-brand-black text-xs font-bold uppercase py-1 px-3 tracking-widest mb-3 rounded-sm">
-                    Our Facility
-                  </span>
-                  <h3 className="text-3xl md:text-5xl font-heading text-white tracking-wide">
-                    Train in a space built for <span className="text-brand-accent">results</span>
-                  </h3>
-                </div>
-                <Link
-                  to="/facility"
-                  className="inline-flex items-center gap-2 text-white font-bold uppercase tracking-widest text-sm border-b-2 border-brand-accent pb-1 hover:text-brand-accent transition-colors self-start md:self-auto"
-                >
-                  Take a tour <ArrowRight className="h-4 w-4" />
-                </Link>
-              </figcaption>
-            </figure>
-          </ScrollReveal>
         </div>
       </section>
 
