@@ -13,25 +13,6 @@ const HERO_SLIDES: Slide[] = [
   { src: '/images/gym-equipment.jpg', alt: 'Leg press and strength equipment at Nyali CrossFit & Gym' },
 ];
 
-function HeroActions() {
-  return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-      <Button
-        size="lg"
-        className="sm:w-auto text-lg px-10 py-6 bg-brand-accent hover:bg-white hover:text-brand-black transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-brand-accent/20"
-        onClick={() => window.open("https://nyalicrossfit.wodify.com/OnlineSalesPage/Main?q=Classes%7cOnlineMembershipId%3d249561%26LocationId%3d10746%26ProgramId%3d114395%26IsToViewScheduleOnly%3dTrue", "_blank", "noopener,noreferrer")}
-      >
-        Book a Free Trial
-      </Button>
-      <Link to="/schedule" className="sm:w-auto">
-        <Button variant="outline" size="lg" className="w-full sm:w-auto text-lg px-10 py-6 border-white text-white hover:bg-white hover:text-brand-black transition-all duration-300">
-          View Schedule
-        </Button>
-      </Link>
-    </div>
-  );
-}
-
 export default function Home() {
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 200]);
@@ -42,16 +23,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative bg-brand-black">
         {/* 16:9 frame matches the photos, so the whole image is always visible */}
-        <HeroSlideshow slides={HERO_SLIDES} className="aspect-[16/9]">
-          <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-12 md:pb-16">
-            <HeroActions />
-          </div>
-        </HeroSlideshow>
-
-        {/* On phones the buttons sit below the photo so they never cover it */}
-        <div className="sm:hidden px-4 py-6 bg-brand-black border-t border-white/10">
-          <HeroActions />
-        </div>
+        <HeroSlideshow slides={HERO_SLIDES} className="aspect-[16/9]" />
       </section>
 
 

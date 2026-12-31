@@ -25,7 +25,6 @@ export function HeroSlideshow({
   children,
 }: HeroSlideshowProps) {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const count = slides.length;
   const multiple = count > 1;
 
@@ -34,23 +33,19 @@ export function HeroSlideshow({
     [count]
   );
 
-  // Auto-advance, unless paused, only one slide, or the visitor prefers reduced motion.
+  // Always auto-rotate. The timer restarts after any manual change, so clicking
+  // an arrow or dot never stops the slideshow.
   useEffect(() => {
-    if (!multiple || paused) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(() => setIndex((i) => (i + 1) % count), interval);
-    return () => window.clearInterval(timer);
-  }, [multiple, paused, count, interval]);
+    if (!multiple) return;
+    const timer = window.setTimeout(() => setIndex((i) => (i + 1) % count), interval);
+    return () => window.clearTimeout(timer);
+  }, [multiple, index, count, interval]);
 
   if (count === 0) return null;
 
   return (
     <div
       className={cn('relative w-full bg-brand-black overflow-hidden', className)}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       role="region"
       aria-roledescription="carousel"
       aria-label="Gym photos"
