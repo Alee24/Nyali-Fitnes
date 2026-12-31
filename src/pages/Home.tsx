@@ -25,7 +25,7 @@ export default function Home() {
           slides={HERO_SLIDES}
           className="h-[calc(100svh-80px)] min-h-[560px] max-h-[920px]"
         >
-          <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-16 md:pb-20">
+          <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-28 sm:pb-20">
             <div className="max-w-2xl text-left">
               <motion.span
                 initial={{ opacity: 0, y: 12 }}
