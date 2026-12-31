@@ -96,7 +96,7 @@ export function HeroSlideshow({
             <ChevronRight className="h-6 w-6" />
           </button>
 
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 md:left-auto md:right-10 md:translate-x-0 z-30 flex items-center gap-2">
+          <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
             {slides.map((slide, i) => (
               <button
                 key={slide.src}
