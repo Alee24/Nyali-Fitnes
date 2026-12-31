@@ -132,6 +132,35 @@ export default function Home() {
               </Link>
             </div>
           </div>
+
+          {/* Facility Showcase */}
+          <ScrollReveal>
+            <figure className="mt-10 relative overflow-hidden rounded-xl border border-white/10 shadow-2xl group">
+              <img
+                src="/images/gym-floor.jpg"
+                alt="Spacious training floor at Nyali CrossFit & Gym with modern strength machines and bright overhead lighting"
+                loading="lazy"
+                className="w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+              <figcaption className="absolute bottom-0 left-0 right-0 p-6 md:p-10 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                  <span className="inline-block bg-brand-accent text-brand-black text-xs font-bold uppercase py-1 px-3 tracking-widest mb-3 rounded-sm">
+                    Our Facility
+                  </span>
+                  <h3 className="text-3xl md:text-5xl font-heading text-white tracking-wide">
+                    Train in a space built for <span className="text-brand-accent">results</span>
+                  </h3>
+                </div>
+                <Link
+                  to="/facility"
+                  className="inline-flex items-center gap-2 text-white font-bold uppercase tracking-widest text-sm border-b-2 border-brand-accent pb-1 hover:text-brand-accent transition-colors self-start md:self-auto"
+                >
+                  Take a tour <ArrowRight className="h-4 w-4" />
+                </Link>
+              </figcaption>
+            </figure>
+          </ScrollReveal>
         </div>
       </section>
 
