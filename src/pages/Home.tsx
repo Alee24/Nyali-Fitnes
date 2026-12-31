@@ -5,6 +5,12 @@ import { ArrowRight, CheckCircle2, Flame, Users, Trophy } from 'lucide-react';
 import { ScrollReveal, TextReveal, CountUp } from '@/components/Animations';
 
 import { useState } from 'react';
+import { HeroSlideshow, Slide } from '@/components/HeroSlideshow';
+
+// Add more photos here (put files in public/images) and the slideshow will cycle through them.
+const HERO_SLIDES: Slide[] = [
+  { src: '/images/gym-floor.jpg', alt: 'Training floor at Nyali CrossFit & Gym' },
+];
 
 export default function Home() {
   const { scrollY } = useScroll();
@@ -15,15 +21,8 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-brand-black overflow-hidden">
       {/* Hero Section */}
       <section className="relative flex flex-col bg-brand-black overflow-hidden">
-        {/* Image Background */}
-        <div className="relative w-full">
-          <img
-            src="/images/gym-floor.jpg"
-            alt="Training floor at Nyali CrossFit & Gym"
-            fetchPriority="high"
-            className="block w-full h-auto"
-          />
-        </div>
+        {/* Hero Slideshow */}
+        <HeroSlideshow slides={HERO_SLIDES} />
 
         <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-10">
 
