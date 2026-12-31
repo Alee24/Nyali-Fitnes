@@ -11,6 +11,7 @@ import { HeroSlideshow, Slide } from '@/components/HeroSlideshow';
 const HERO_SLIDES: Slide[] = [
   { src: '/images/gym-floor.jpg', alt: 'Training floor at Nyali CrossFit & Gym' },
   { src: '/images/gym-equipment.jpg', alt: 'Leg press and strength equipment at Nyali CrossFit & Gym' },
+  { src: '/images/gym-racks.jpg', alt: 'Olympic lifting platforms, power racks, and machines at Nyali CrossFit & Gym' },
 ];
 
 export default function Home() {
