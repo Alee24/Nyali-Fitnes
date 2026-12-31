@@ -14,19 +14,18 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-brand-black overflow-hidden">
       {/* Hero Section */}
-      <section className="relative h-[calc(100vh-80px)] flex items-end justify-center overflow-hidden">
+      <section className="relative flex flex-col bg-brand-black overflow-hidden">
         {/* Image Background */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-brand-black z-10" />
+        <div className="relative w-full">
           <img
             src="/images/gym-floor.jpg"
             alt="Training floor at Nyali CrossFit & Gym"
             fetchPriority="high"
-            className="w-full h-full object-cover"
+            className="block w-full h-auto"
           />
         </div>
 
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-16">
+        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-10">
 
           <ScrollReveal delay={0.4}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
