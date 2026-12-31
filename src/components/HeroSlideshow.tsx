@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -12,9 +12,18 @@ interface HeroSlideshowProps {
   slides: Slide[];
   /** Milliseconds each slide stays on screen. */
   interval?: number;
+  /** Sizing classes for the container (height / aspect ratio). */
+  className?: string;
+  /** Content layered above the photos (headline, buttons...). */
+  children?: ReactNode;
 }
 
-export function HeroSlideshow({ slides, interval = 5000 }: HeroSlideshowProps) {
+export function HeroSlideshow({
+  slides,
+  interval = 6000,
+  className,
+  children,
+}: HeroSlideshowProps) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = slides.length;
@@ -37,7 +46,7 @@ export function HeroSlideshow({ slides, interval = 5000 }: HeroSlideshowProps) {
 
   return (
     <div
-      className="relative w-full aspect-[16/9] bg-brand-black overflow-hidden"
+      className={cn('relative w-full bg-brand-black overflow-hidden', className)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -46,19 +55,27 @@ export function HeroSlideshow({ slides, interval = 5000 }: HeroSlideshowProps) {
       aria-roledescription="carousel"
       aria-label="Gym photos"
     >
+      {/* Photos: cross-fade */}
       <AnimatePresence initial={false}>
         <motion.img
           key={slides[index].src}
           src={slides[index].src}
           alt={slides[index].alt}
           fetchPriority={index === 0 ? 'high' : 'auto'}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeInOut' }}
+          transition={{ duration: 1.2, ease: 'easeInOut' }}
         />
       </AnimatePresence>
+
+      {/* Legibility gradients: keep the photo bright in the middle */}
+      <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-black/85 via-black/15 to-black/30" />
+      <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-black/60 via-black/10 to-transparent" />
+
+      {/* Hero content */}
+      {children && <div className="absolute inset-0 z-20">{children}</div>}
 
       {multiple && (
         <>
@@ -66,7 +83,7 @@ export function HeroSlideshow({ slides, interval = 5000 }: HeroSlideshowProps) {
             type="button"
             onClick={() => go(index - 1)}
             aria-label="Previous photo"
-            className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-10 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm border border-white/20 hover:bg-brand-accent hover:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent transition-colors"
+            className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm border border-white/20 hover:bg-brand-accent hover:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent transition-colors"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -74,12 +91,12 @@ export function HeroSlideshow({ slides, interval = 5000 }: HeroSlideshowProps) {
             type="button"
             onClick={() => go(index + 1)}
             aria-label="Next photo"
-            className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-10 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm border border-white/20 hover:bg-brand-accent hover:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent transition-colors"
+            className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm border border-white/20 hover:bg-brand-accent hover:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent transition-colors"
           >
             <ChevronRight className="h-6 w-6" />
           </button>
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 md:left-auto md:right-10 md:translate-x-0 z-30 flex items-center gap-2">
             {slides.map((slide, i) => (
               <button
                 key={slide.src}

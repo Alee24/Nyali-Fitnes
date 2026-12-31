@@ -20,40 +20,63 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-brand-black overflow-hidden">
       {/* Hero Section */}
-      <section className="relative flex flex-col bg-brand-black overflow-hidden">
-        {/* Hero Slideshow */}
-        <HeroSlideshow slides={HERO_SLIDES} />
-
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-10">
-
-          <ScrollReveal delay={0.4}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Button
-                size="lg"
-                className="w-full sm:w-auto text-lg px-10 py-6 bg-brand-accent hover:bg-white hover:text-brand-black transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-brand-accent/20"
-                onClick={() => window.open("https://nyalicrossfit.wodify.com/OnlineSalesPage/Main?q=Classes%7cOnlineMembershipId%3d249561%26LocationId%3d10746%26ProgramId%3d114395%26IsToViewScheduleOnly%3dTrue", "_blank", "noopener,noreferrer")}
-              >
-                Book a Free Trial
-              </Button>
-              <Link to="/schedule">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto text-lg px-10 py-6 border-white text-white hover:bg-white hover:text-brand-black transition-all duration-300">
-                  View Schedule
-                </Button>
-              </Link>
-            </div>
-          </ScrollReveal>
-        </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 text-white/50"
+      <section className="relative bg-brand-black">
+        <HeroSlideshow
+          slides={HERO_SLIDES}
+          className="h-[calc(100svh-80px)] min-h-[560px] max-h-[920px]"
         >
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-brand-accent rounded-full" />
+          <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-16 md:pb-20">
+            <div className="max-w-2xl text-left">
+              <motion.span
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="inline-flex items-center py-1 px-4 mb-5 border border-brand-accent/60 rounded-full bg-black/40 text-brand-accent text-xs sm:text-sm font-bold tracking-widest uppercase backdrop-blur-md"
+              >
+                <span className="w-2 h-2 rounded-full bg-brand-accent mr-2 animate-pulse" />
+                Nyali Crossfit &amp; Gym
+              </motion.span>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-heading font-normal text-white leading-[0.9] tracking-tight drop-shadow-lg"
+              >
+                Building better <span className="text-brand-accent">humans</span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.25 }}
+                className="mt-5 text-base sm:text-lg text-gray-200 max-w-xl font-light leading-relaxed drop-shadow"
+              >
+                Expert coaching, a supportive community and results-driven training for every fitness level.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+                className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+              >
+                <Button
+                  size="lg"
+                  className="sm:w-auto text-lg px-10 py-6 bg-brand-accent hover:bg-white hover:text-brand-black transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-brand-accent/20"
+                  onClick={() => window.open("https://nyalicrossfit.wodify.com/OnlineSalesPage/Main?q=Classes%7cOnlineMembershipId%3d249561%26LocationId%3d10746%26ProgramId%3d114395%26IsToViewScheduleOnly%3dTrue", "_blank", "noopener,noreferrer")}
+                >
+                  Book a Free Trial
+                </Button>
+                <Link to="/schedule" className="sm:w-auto">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto text-lg px-10 py-6 border-white text-white hover:bg-white hover:text-brand-black transition-all duration-300">
+                    View Schedule
+                  </Button>
+                </Link>
+              </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </HeroSlideshow>
       </section>
 
 
