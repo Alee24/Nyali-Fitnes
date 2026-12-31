@@ -10,7 +10,27 @@ import { HeroSlideshow, Slide } from '@/components/HeroSlideshow';
 // Add more photos here (put files in public/images) and the slideshow will cycle through them.
 const HERO_SLIDES: Slide[] = [
   { src: '/images/gym-floor.jpg', alt: 'Training floor at Nyali CrossFit & Gym' },
+  { src: '/images/gym-equipment.jpg', alt: 'Leg press and strength equipment at Nyali CrossFit & Gym' },
 ];
+
+function HeroActions() {
+  return (
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+      <Button
+        size="lg"
+        className="sm:w-auto text-lg px-10 py-6 bg-brand-accent hover:bg-white hover:text-brand-black transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-brand-accent/20"
+        onClick={() => window.open("https://nyalicrossfit.wodify.com/OnlineSalesPage/Main?q=Classes%7cOnlineMembershipId%3d249561%26LocationId%3d10746%26ProgramId%3d114395%26IsToViewScheduleOnly%3dTrue", "_blank", "noopener,noreferrer")}
+      >
+        Book a Free Trial
+      </Button>
+      <Link to="/schedule" className="sm:w-auto">
+        <Button variant="outline" size="lg" className="w-full sm:w-auto text-lg px-10 py-6 border-white text-white hover:bg-white hover:text-brand-black transition-all duration-300">
+          View Schedule
+        </Button>
+      </Link>
+    </div>
+  );
+}
 
 export default function Home() {
   const { scrollY } = useScroll();
@@ -21,34 +41,17 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-brand-black overflow-hidden">
       {/* Hero Section */}
       <section className="relative bg-brand-black">
-        <HeroSlideshow
-          slides={HERO_SLIDES}
-          className="h-[calc(100svh-80px)] min-h-[560px] max-h-[920px]"
-        >
-          <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-28 sm:pb-20">
-            <div className="max-w-2xl text-left">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
-              >
-                <Button
-                  size="lg"
-                  className="sm:w-auto text-lg px-10 py-6 bg-brand-accent hover:bg-white hover:text-brand-black transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-brand-accent/20"
-                  onClick={() => window.open("https://nyalicrossfit.wodify.com/OnlineSalesPage/Main?q=Classes%7cOnlineMembershipId%3d249561%26LocationId%3d10746%26ProgramId%3d114395%26IsToViewScheduleOnly%3dTrue", "_blank", "noopener,noreferrer")}
-                >
-                  Book a Free Trial
-                </Button>
-                <Link to="/schedule" className="sm:w-auto">
-                  <Button variant="outline" size="lg" className="w-full sm:w-auto text-lg px-10 py-6 border-white text-white hover:bg-white hover:text-brand-black transition-all duration-300">
-                    View Schedule
-                  </Button>
-                </Link>
-              </motion.div>
-            </div>
+        {/* 16:9 frame matches the photos, so the whole image is always visible */}
+        <HeroSlideshow slides={HERO_SLIDES} className="aspect-[16/9]">
+          <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-12 md:pb-16">
+            <HeroActions />
           </div>
         </HeroSlideshow>
+
+        {/* On phones the buttons sit below the photo so they never cover it */}
+        <div className="sm:hidden px-4 py-6 bg-brand-black border-t border-white/10">
+          <HeroActions />
+        </div>
       </section>
 
 
