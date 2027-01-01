@@ -124,22 +124,22 @@ export default function Home() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="flex flex-col sm:flex-row lg:flex-col lg:items-end gap-4 max-w-md"
+              className="flex flex-col lg:items-end gap-4 max-w-lg"
             >
               <p className="text-sm sm:text-base text-gray-400 font-normal leading-relaxed lg:text-right">
                 Architectural training floor, commercial Pivot equipment, Olympic platforms, CrossFit &amp; recovery sauna.
               </p>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
                 <Link
                   to="/pricing"
-                  className="inline-flex items-center justify-center gap-2 bg-white text-brand-obsidian hover:bg-brand-oak hover:text-brand-obsidian font-sans font-bold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm transition-colors duration-200"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white text-brand-obsidian hover:bg-brand-oak hover:text-brand-obsidian font-sans font-bold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm transition-colors duration-200"
                 >
                   View Memberships
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/facility"
-                  className="inline-flex items-center justify-center gap-2 border border-white/25 text-white hover:border-white hover:bg-white/5 font-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm transition-colors duration-200"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 text-white hover:border-white hover:bg-white/5 font-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm transition-colors duration-200"
                 >
                   Facility Tour
                 </Link>
@@ -360,7 +360,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {TESTIMONIALS.map((testimonial, idx) => (
-              <ScrollReveal key={testimonial.name} delay={idx * 0.1}>
+              <ScrollReveal key={testimonial.name} delay={idx * 0.1} className="h-full">
                 <div className="bg-brand-surface border border-white/10 hover:border-brand-oak/40 rounded-xl p-8 transition-colors h-full flex flex-col justify-between">
                   <div>
                     <div className="h-[2px] w-10 bg-brand-oak mb-6" />
