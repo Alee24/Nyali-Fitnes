@@ -80,7 +80,7 @@ export function HeroSlideshow({
             type="button"
             onClick={() => go(index - 1)}
             aria-label="Previous photo"
-            className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-brand-obsidian/65 text-white backdrop-blur-md border border-white/20 hover:bg-white hover:text-brand-obsidian hover:border-white focus:outline-none focus:ring-2 focus:ring-white transition-colors cursor-pointer"
+            className="hidden md:inline-flex absolute left-6 top-1/2 -translate-y-1/2 z-30 h-12 w-12 items-center justify-center rounded-full bg-brand-obsidian/65 text-white backdrop-blur-md border border-white/20 hover:bg-white hover:text-brand-obsidian hover:border-white focus:outline-none focus:ring-2 focus:ring-white transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -88,7 +88,7 @@ export function HeroSlideshow({
             type="button"
             onClick={() => go(index + 1)}
             aria-label="Next photo"
-            className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-brand-obsidian/65 text-white backdrop-blur-md border border-white/20 hover:bg-white hover:text-brand-obsidian hover:border-white focus:outline-none focus:ring-2 focus:ring-white transition-colors cursor-pointer"
+            className="hidden md:inline-flex absolute right-6 top-1/2 -translate-y-1/2 z-30 h-12 w-12 items-center justify-center rounded-full bg-brand-obsidian/65 text-white backdrop-blur-md border border-white/20 hover:bg-white hover:text-brand-obsidian hover:border-white focus:outline-none focus:ring-2 focus:ring-white transition-colors cursor-pointer"
           >
             <ChevronRight className="h-6 w-6" />
           </button>

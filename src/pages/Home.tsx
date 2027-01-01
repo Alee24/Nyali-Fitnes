@@ -110,7 +110,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="max-w-3xl"
+              className="max-w-4xl"
             >
               <div className="flex items-center gap-3 mb-4 sm:mb-5">
                 <span className="font-sans font-black text-base sm:text-xl tracking-[0.22em] text-white uppercase drop-shadow">
@@ -123,7 +123,7 @@ export default function Home() {
                 </span>
               </div>
 
-              <h1 className="font-sans font-extrabold uppercase text-white text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] leading-[1.0] tracking-[-0.02em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+              <h1 className="font-sans font-extrabold uppercase text-white text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.02] tracking-[-0.02em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
                 Welcome to
                 <span className="block">The Upgraded NCG</span>
               </h1>
