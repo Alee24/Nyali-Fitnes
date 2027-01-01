@@ -46,7 +46,7 @@ export const PRICING_DATA = {
     plans: [
       { duration: "Daily (per session)", basic: "KSh 2,000", premium: null },
       { duration: "Weekly", basic: "KSh 7,000", premium: null },
-      { duration: "Monthly", basic: "KSh 12,900", premium: "KSh 12,999" },
+      { duration: "Monthly", basic: "KSh 12,900", premium: null },
       { duration: "Quarterly", basic: "KSh 31,000", premium: "KSh 33,000" },
       { duration: "6 Months", basic: "KSh 60,000", premium: "KSh 59,000" },
       { duration: "Annual", basic: "KSh 110,000", premium: "KSh 117,000", highlight: "Best Value: Pay 9 Months, Train 12 (3 Months Free)" },
