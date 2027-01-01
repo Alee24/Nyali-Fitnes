@@ -74,7 +74,7 @@ export function HeroSlideshow({
             type="button"
             onClick={() => go(index - 1)}
             aria-label="Previous photo"
-            className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm border border-white/20 hover:bg-brand-accent hover:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent transition-colors"
+            className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-brand-obsidian/65 text-white backdrop-blur-md border border-white/20 hover:bg-white hover:text-brand-obsidian hover:border-white focus:outline-none focus:ring-2 focus:ring-white transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -82,12 +82,12 @@ export function HeroSlideshow({
             type="button"
             onClick={() => go(index + 1)}
             aria-label="Next photo"
-            className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm border border-white/20 hover:bg-brand-accent hover:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent transition-colors"
+            className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 h-11 w-11 md:h-12 md:w-12 inline-flex items-center justify-center rounded-full bg-brand-obsidian/65 text-white backdrop-blur-md border border-white/20 hover:bg-white hover:text-brand-obsidian hover:border-white focus:outline-none focus:ring-2 focus:ring-white transition-colors cursor-pointer"
           >
             <ChevronRight className="h-6 w-6" />
           </button>
 
-          <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+          <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-obsidian/55 backdrop-blur-md border border-white/10">
             {slides.map((slide, i) => (
               <button
                 key={slide.src}
@@ -96,8 +96,8 @@ export function HeroSlideshow({
                 aria-label={`Show photo ${i + 1} of ${count}`}
                 aria-current={i === index}
                 className={cn(
-                  'h-2.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-accent',
-                  i === index ? 'w-8 bg-brand-accent' : 'w-2.5 bg-white/60 hover:bg-white'
+                  'h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white cursor-pointer',
+                  i === index ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/80'
                 )}
               />
             ))}

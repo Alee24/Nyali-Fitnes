@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -6,7 +6,11 @@
   --font-heading: "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
   
   --color-brand-black: #0B0B0B;
+  --color-brand-obsidian: #0E0E10;
+  --color-brand-surface: #161618;
   --color-brand-charcoal: #121212;
+  --color-brand-oak: #C99A63;
+  --color-brand-oak-light: #E2BA86;
   --color-brand-accent: #ec2127; /* Red Accent */
   --color-brand-accent-hover: #c91b20;
 }
