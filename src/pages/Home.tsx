@@ -93,75 +93,63 @@ const TESTIMONIALS = [
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-brand-obsidian text-white overflow-hidden">
-      {/* Architectural Hero — Matte Obsidian Header + Full-Visibility Auto-Rotating Slideshow */}
+      {/* Full-Bleed Architectural Hero — Text Over Auto-Rotating Background Slideshow */}
       <section className="relative bg-brand-obsidian border-b border-white/10">
-        {/* Top Architectural Typography Band (inspired by the Upgraded NCG poster) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-8 md:pt-12 md:pb-10">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <HeroSlideshow
+          slides={HERO_SLIDES}
+          imageFit="cover"
+          className="w-full h-[calc(100svh-80px)] min-h-[580px] max-h-[920px]"
+        >
+          {/* Smooth matte obsidian top vignette (blends into the gym's dark ceiling like the Upgraded NCG poster) */}
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-obsidian/95 via-brand-obsidian/40 to-brand-obsidian/30 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-obsidian/75 via-brand-obsidian/20 to-transparent pointer-events-none" />
+
+          {/* Foreground Hero Content — Anchored Top-Left Like The Poster */}
+          <div className="relative z-10 h-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-10 sm:pt-14 md:pt-16 pb-20 flex flex-col justify-between">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: 0.6 }}
+              className="max-w-3xl"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="font-sans font-black text-base sm:text-lg tracking-[0.22em] text-white uppercase">
+              <div className="flex items-center gap-3 mb-4 sm:mb-5">
+                <span className="font-sans font-black text-base sm:text-xl tracking-[0.22em] text-white uppercase drop-shadow">
                   NCG
                 </span>
                 <span className="h-[1px] w-8 bg-brand-oak" />
-                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-brand-oak">
+                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-brand-oak drop-shadow">
                   <MapPin className="h-3.5 w-3.5" />
                   Promenade Mall • Nyali
                 </span>
               </div>
 
-              <h1 className="font-sans font-extrabold uppercase text-white text-3xl sm:text-5xl md:text-6xl lg:text-[4rem] leading-[1.02] tracking-[-0.02em]">
+              <h1 className="font-sans font-extrabold uppercase text-white text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] leading-[1.0] tracking-[-0.02em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
                 Welcome to
                 <span className="block">The Upgraded NCG</span>
               </h1>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="flex flex-col lg:items-end gap-4 max-w-lg"
-            >
-              <p className="text-sm sm:text-base text-gray-400 font-normal leading-relaxed lg:text-right">
+              <p className="mt-5 text-sm sm:text-base md:text-lg text-gray-200 max-w-xl font-normal leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
                 Architectural training floor, commercial Pivot equipment, Olympic platforms, CrossFit &amp; recovery sauna.
               </p>
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to="/pricing"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white text-brand-obsidian hover:bg-brand-oak hover:text-brand-obsidian font-sans font-bold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm transition-colors duration-200"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white text-brand-obsidian hover:bg-brand-oak font-sans font-bold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 sm:px-7 py-3.5 rounded-sm shadow-lg transition-colors duration-200"
                 >
                   View Memberships
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/facility"
-                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 text-white hover:border-white hover:bg-white/5 font-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm transition-colors duration-200"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-brand-obsidian/55 backdrop-blur-md border border-white/35 text-white hover:border-white hover:bg-white/15 font-sans font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 sm:px-7 py-3.5 rounded-sm transition-colors duration-200"
                 >
                   Facility Tour
                 </Link>
               </div>
             </motion.div>
           </div>
-        </div>
-
-        {/* Architectural LED Light Divider */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-[1px] w-full bg-gradient-to-r from-white/70 via-white/20 to-transparent shadow-[0_0_16px_rgba(255,255,255,0.45)]" />
-        </div>
-
-        {/* Full-Visibility 16:9 Auto-Rotating Slideshow — All 4 Corners Visible */}
-        <div className="bg-brand-obsidian py-4 sm:py-6">
-          <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <HeroSlideshow
-              slides={HERO_SLIDES}
-              className="mx-auto w-full aspect-[16/9] max-h-[calc(100svh-140px)] max-w-[calc((100svh-140px)*16/9)] sm:rounded-lg border-y sm:border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
-            />
-          </div>
-        </div>
+        </HeroSlideshow>
       </section>
 
       {/* Architectural Stats Strip */}

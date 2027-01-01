@@ -14,6 +14,8 @@ interface HeroSlideshowProps {
   interval?: number;
   /** Sizing classes for the container (height / aspect ratio). */
   className?: string;
+  /** Image fit mode: 'cover' for full-bleed hero backgrounds, 'contain' for uncropped frames. */
+  imageFit?: 'cover' | 'contain';
   /** Content layered above the photos (headline, buttons...). */
   children?: ReactNode;
 }
@@ -22,6 +24,7 @@ export function HeroSlideshow({
   slides,
   interval = 6000,
   className,
+  imageFit = 'cover',
   children,
 }: HeroSlideshowProps) {
   const [index, setIndex] = useState(0);
@@ -57,7 +60,10 @@ export function HeroSlideshow({
           src={slides[index].src}
           alt={slides[index].alt}
           fetchPriority={index === 0 ? 'high' : 'auto'}
-          className="absolute inset-0 w-full h-full object-contain object-center"
+          className={cn(
+            'absolute inset-0 w-full h-full object-center',
+            imageFit === 'contain' ? 'object-contain' : 'object-cover'
+          )}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -66,7 +72,7 @@ export function HeroSlideshow({
       </AnimatePresence>
 
       {/* Hero content */}
-      {children && <div className="absolute inset-0 z-20 hidden sm:block">{children}</div>}
+      {children && <div className="absolute inset-0 z-20">{children}</div>}
 
       {multiple && (
         <>
