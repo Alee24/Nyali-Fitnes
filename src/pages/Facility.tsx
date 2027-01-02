@@ -71,19 +71,19 @@ export default function Facility() {
           </div>
 
           {/* Right Column: Video */}
-          <div>
-            <ScrollReveal>
-              <div className="w-full bg-brand-charcoal rounded-xl overflow-hidden border border-white/10 shadow-2xl sticky top-24">
+          <div className="flex justify-center">
+            <ScrollReveal className="w-full max-w-[380px]">
+              <div className="w-full aspect-[9/16] max-h-[78vh] bg-brand-charcoal rounded-xl overflow-hidden border border-white/10 shadow-2xl sticky top-24">
                 <video 
-                  src="https://mclinic.co.ke/wp-content/uploads/2026/02/WhatsApp-Video-2026-02-23-at-11.54.13-2.mp4" 
+                  src="/videos/ncf-promo.mp4" 
                   controls 
                   autoPlay
                   muted
                   loop
                   playsInline
-                  className="w-full h-auto object-cover"
-                  poster="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop"
-                  referrerPolicy="no-referrer"
+                  preload="metadata"
+                  className="w-full h-full object-cover bg-black"
+                  poster="/images/facility-promo-poster.jpg"
                 >
                   Your browser does not support the video tag.
                 </video>
